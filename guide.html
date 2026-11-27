@@ -9,11 +9,11 @@
 </head>
 <body>
 <header><a class="brand" href="./"><img src="logo.svg" alt="" width="32" height="32">Mathwise</a>
-<nav><a href="guide.html">User guide</a><a href="privacy.html">Privacy</a><a href="./#support">Support</a></nav></header>
+<nav><a href="guide.html">User guide</a><a href="privacy.html">Privacy</a><a href="security.html">Security</a><a href="./#support">Support</a></nav></header>
 <main>
 <article><h1>Mathwise user guide</h1>
 <p>Mathwise adds LaTeX mathematics to Confluence Cloud pages.</p>
-<p><strong>Writing a formula</strong></p>
+<h2>Writing a formula</h2>
 <ul>
 <li>Type <code>/math</code> in the editor and choose <strong>Math (inline)</strong> for a formula inside a sentence, or <strong>Math
 (display)</strong> for an equation on its own line.</li>
@@ -27,22 +27,22 @@ that edge of the page or table cell, its equation numbers still at the right.</l
 <li>The palette&#39;s <strong>Style</strong> tab sets size (<code>{\large ...}</code>), weight (<code>\boldsymbol{...}</code>) and colour
 (<code>\textcolor{#1d7afc}{...}</code>); the colours read on both the light and the dark theme.</li>
 </ul>
-<p><strong>Typing dollar signs</strong></p>
+<h2>Typing dollar signs</h2>
 <p>Write <code>$x^2$</code> for an inline formula or put <code>$$\int_0^1 f(x)\,dx$$</code> on a line of its own for a display
 equation, then publish. A few seconds later Mathwise turns them into formulas and Confluence offers to
 reload the page. Prices such as &quot;$20 and $30&quot; stay plain text, <code>\$</code> is always a literal dollar sign,
 and text formatted as code is never converted.</p>
-<p><strong>Numbered equations and references</strong></p>
+<h2>Numbered equations and references</h2>
 <p>Environments such as <code>equation</code> and <code>align</code>, and <code>\tag</code>, are numbered (1), (2), (3) in page order
 across all of a page&#39;s formulas. Put <code>\label{name}</code> in an equation and write <code>\eqref{name}</code> or
 <code>\ref{name}</code> in any formula on the same page; an unknown label shows (??). Numbers update a few seconds
 after each publish.</p>
-<p><strong>Shared macros for a space</strong></p>
+<h2>Shared macros for a space</h2>
 <p>A space admin can define LaTeX commands once for every formula in a space: Space settings →
 Integrations → Mathwise LaTeX. For example <code>\newcommand{\R}{\mathbb{R}}</code> or
 <code>\DeclareMathOperator{\tr}{tr}</code>. Inline formulas use a change at once; display equations and exports
 can take up to a day, because Confluence caches them.</p>
-<p><strong>Switching from another math app</strong></p>
+<h2>Switching from another math app</h2>
 <p>A Confluence administrator opens Mathwise in Confluence administration, chooses spaces they
 administer, clicks
 <strong>Count formulas</strong> to see what each space holds, then <strong>Convert formulas</strong>. Formulas from LaTeX Math
@@ -50,7 +50,7 @@ administer, clicks
 (Kolekti), AURA (Seibert), LaTeX Math (Fulstech), Beautiful Math (Elevatic), LaTeX EASY (Polaris
 Office) and Data Center LaTeX macros are converted in place. Each changed page gets one new version, so earlier versions stay in the page
 history. Anything Mathwise cannot convert stays exactly as it was and is listed with the reason.</p>
-<p><strong>Export, themes and supported LaTeX</strong></p>
+<h2>Export, themes and supported LaTeX</h2>
 <p>In page view an inline formula sits on the text line of the paragraph or table cell around it. In
 PDF and Word export Confluence places inline images itself, so a formula that reaches below the line,
 such as one with a fraction, can sit a little high there.</p>
@@ -63,15 +63,15 @@ inline formulas export as their LaTeX source; display formulas are always images
 Word export gives up on a page with more than about 240 inline formulas; export such a page to PDF,
 or split it. Mathwise renders with MathJax 4 and the AMS packages, mathtools, physics, mhchem, braket,
 cancel, color, enclose, amscd, boldsymbol, newcommand and textmacros.</p>
-<p><strong>Licensing</strong></p>
+<h2>Licensing</h2>
 <p>If a site&#39;s Mathwise license lapses, every formula stays visible and in exports, but new formulas
 cannot be saved, dollar signs are not converted and conversions cannot start until an admin renews it
 in Manage apps.</p>
-<p><strong>Privacy and support</strong></p>
+<h2>Privacy and support</h2>
 <p>Mathwise runs entirely on Atlassian&#39;s platform and sends no data outside it. Questions and problems:
 <a href="mailto:mathwise@officehoursmath.com">mathwise@officehoursmath.com</a>.</p>
 </article>
 </main>
-<footer>Mathwise, LaTeX math for Confluence Cloud.</footer>
+<footer>Mathwise, LaTeX math for Confluence Cloud, made by Foolscap.</footer>
 </body>
 </html>

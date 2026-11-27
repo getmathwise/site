@@ -28,5 +28,5 @@ h2 { font-size: 1.4em; margin: 0.4em 0; }
 .feature img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--panel); }
 #support { margin: 48px 0; padding: 16px 20px; background: var(--panel); border-radius: 8px; }
 article { max-width: 46em; }
-article strong:only-child { display: block; font-size: 1.15em; margin-top: 1.4em; }
+article h2 { font-size: 1.15em; margin: 1.4em 0 0; }
 footer { color: var(--muted); font-size: 0.9em; padding-top: 32px; padding-bottom: 32px; }

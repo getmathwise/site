@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foolscap security policy</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="./"><img src="logo.svg" alt="" width="32" height="32">Mathwise</a>
+<nav><a href="guide.html">User guide</a><a href="privacy.html">Privacy</a><a href="security.html">Security</a><a href="./#support">Support</a></nav></header>
+<main>
+<article><h1>Foolscap security policy</h1>
+<p>Last updated: 27 November 2026</p>
+<p>Foolscap makes apps for Atlassian Cloud. This page describes how they protect your data. It applies
+to every Foolscap app on the Atlassian Marketplace:</p>
+<ul>
+<li>Mathwise: LaTeX Math for Confluence</li>
+</ul>
+<p>Foolscap is one developer. Nobody else works on the apps or can reach their code, logs or settings.</p>
+<p><strong>Where the apps run.</strong> Every Foolscap app runs only on Atlassian Forge, Atlassian&#39;s platform for
+cloud apps. We have no servers, databases or cloud accounts of our own. The apps declare no outside
+hosts, so Forge does not let them send data anywhere outside Atlassian, and the Marketplace marks them
+&quot;Runs on Atlassian&quot;. Every script, font and stylesheet they use is bundled into the app. They use no
+analytics, tracking or third-party services.</p>
+<p><strong>What the apps store.</strong> Each app stores only what it needs to work, in your Confluence pages and in
+the app&#39;s Forge storage on Atlassian&#39;s platform:</p>
+<ul>
+<li>Mathwise stores each formula&#39;s LaTeX source, its rendered image and its equation number inside the
+page that contains it. Its Forge storage holds the LaTeX definitions a space administrator saves for
+a space and the progress of formula conversions an administrator starts.</li>
+</ul>
+<p>The apps collect no names, email addresses, passwords or API tokens, and they ask for none. Our
+<a href="privacy.html">privacy policy</a> lists what each app handles.</p>
+<p><strong>Encryption.</strong> Atlassian encrypts the data the apps store in Forge storage at rest, keeps each site&#39;s
+data separate from every other site&#39;s, and encrypts all traffic with TLS. Page content stays in
+Confluence under Atlassian&#39;s own controls. Atlassian describes this split in its
+<a href="https://developer.atlassian.com/platform/forge/shared-responsibility-model/">Forge shared responsibility model</a>.
+The apps hold no keys, passwords or other secrets of their own.</p>
+<p><strong>Data residency and deletion.</strong> Data stays in your Atlassian site and its Forge storage, under
+Atlassian&#39;s data residency. When you uninstall an app, Atlassian deletes its stored data 28 days later.
+Content an app wrote into your pages, such as Mathwise&#39;s formulas, stays in those pages.</p>
+<p><strong>Who can see your data.</strong> We cannot open your pages or the apps&#39; storage. We can read the operational
+logs Forge keeps for each app. The apps write page and formula identifiers and error messages there,
+and an error message can quote the part of a formula that failed to render. They write no names,
+email addresses, credentials or tokens.</p>
+<p><strong>Access inside your site.</strong> Each app asks only for the Confluence permissions it uses, and the
+listing&#39;s Privacy &amp; Security tab gives the reason for each. Actions a person starts run with that
+person&#39;s own Confluence permissions or after Confluence confirms they are allowed. For example,
+Mathwise converts a space&#39;s formulas only for a Confluence administrator who administers that space,
+and it uploads export images with the exporting person&#39;s own permission to add attachments.</p>
+<p><strong>How we build the apps.</strong> The source code is in a private repository. Every change goes through a
+pull request, and changes to stored data, permissions or security get an independent review before
+they merge. Automated checks render hostile input under a strict content security policy and fail on
+any outside request or unexpected markup. Everything an app draws on your page passes an allowlist of
+elements and attributes, so no script or outside reference can reach it. Dependencies are pinned to
+exact versions and checked with <code>npm audit</code> before each release. A release to customers needs the
+developer&#39;s explicit approval. Every account that can change the apps uses two-factor
+authentication, and the development computer has full-disk encryption and automatic security updates.</p>
+<p><strong>Reporting a vulnerability.</strong> Email <a href="mailto:mathwise@officehoursmath.com">mathwise@officehoursmath.com</a>. Atlassian Marketplace Security can also open a
+ticket with us on ecosystem.atlassian.net. We reply within one working day, rate the issue with CVSS
+and fix it within the deadlines of Atlassian&#39;s
+<a href="https://developer.atlassian.com/platform/marketplace/security-bugfix-policy/">security bug fix policy</a>:
+10 days for critical, 4 weeks for high, 12 weeks for medium and 25 weeks for low severity.</p>
+<p><strong>Security incidents.</strong> If your data may have been accessed, changed or disclosed without
+authorization, we report it to Atlassian within 24 hours of finding it and email your site&#39;s
+administrators what happened, what data was involved, what we did and what you should do. We tell
+them again when it is fixed.</p>
+<p><strong>Certifications and testing.</strong> Foolscap holds no security certifications of its own, has no bug
+bounty program and does not commission penetration tests. The infrastructure the apps run on is
+Atlassian&#39;s, under Atlassian&#39;s own security program and certifications.</p>
+<p><strong>Contact.</strong> Security questions and reports: <a href="mailto:mathwise@officehoursmath.com">mathwise@officehoursmath.com</a>.</p>
+</article>
+</main>
+<footer>Mathwise, LaTeX math for Confluence Cloud, made by Foolscap.</footer>
+</body>
+</html>
