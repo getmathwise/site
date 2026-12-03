@@ -3,17 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Mathwise user guide</title>
 <link rel="icon" href="logo.svg">
+<link rel="preload" href="../fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a class="brand" href="./"><img src="logo.svg" alt="" width="32" height="32">Mathwise</a>
-<nav><a href="guide.html">User guide</a><a href="privacy.html">Privacy</a><a href="../security.html">Security</a><a href="./#support">Support</a></nav></header>
+<header class="masthead"><div class="bar"><a class="brand" href="../" aria-label="Foolscap"><svg class="mark" viewBox="0 2 64 58" aria-hidden="true"><g fill="currentColor"><path d="M13 50Q32 44 51 50L51 58Q32 52 13 58Z"/><path d="M14 48C11 28 7 15 3 29C9 19 21 23 29 47Z"/><circle cx="3.6" cy="33.5" r="3.6"/><path d="M50 48C53 28 57 15 61 29C55 19 43 23 35 47Z"/><circle cx="60.4" cy="33.5" r="3.6"/><path d="M24 47C25 28 29 12 40 9C36 15 37 30 40 47Z"/><circle cx="43.5" cy="10" r="3.8"/></g></svg></a><span class="slash" aria-hidden="true">/</span><a class="brand app-brand" href="./"><img src="logo.svg" alt="" width="28" height="28"><span>Math<i>wise</i></span></a>
+<nav><a href="guide.html">User guide</a><a href="privacy.html">Privacy</a><a href="../security.html">Security</a><a href="./#support">Support</a></nav></div></header>
 <main>
+<div class="document with-contents"><nav class="contents" aria-label="Contents"><p>Contents</p><ol>
+<li><a href="#writing-a-formula">Writing a formula</a></li>
+<li><a href="#typing-dollar-signs">Typing dollar signs</a></li>
+<li><a href="#numbered-equations-and-references">Numbered equations and references</a></li>
+<li><a href="#shared-macros-for-a-space">Shared macros for a space</a></li>
+<li><a href="#switching-from-another-math-app">Switching from another math app</a></li>
+<li><a href="#export-themes-and-supported-latex">Export, themes and supported LaTeX</a></li>
+<li><a href="#licensing">Licensing</a></li>
+<li><a href="#privacy-and-support">Privacy and support</a></li>
+</ol></nav>
 <article><h1>Mathwise user guide</h1>
 <p>Mathwise adds LaTeX mathematics to Confluence Cloud pages.</p>
-<h2>Writing a formula</h2>
+<h2 id="writing-a-formula">Writing a formula</h2>
 <ul>
 <li>Type <code>/math</code> in the editor and choose <strong>Math (inline)</strong> for a formula inside a sentence, or <strong>Math
 (display)</strong> for an equation on its own line.</li>
@@ -27,22 +39,22 @@ that edge of the page or table cell, its equation numbers still at the right.</l
 <li>The palette&#39;s <strong>Style</strong> tab sets size (<code>{\large ...}</code>), weight (<code>\boldsymbol{...}</code>) and colour
 (<code>\textcolor{#1d7afc}{...}</code>); the colours read on both the light and the dark theme.</li>
 </ul>
-<h2>Typing dollar signs</h2>
+<h2 id="typing-dollar-signs">Typing dollar signs</h2>
 <p>Write <code>$x^2$</code> for an inline formula or put <code>$$\int_0^1 f(x)\,dx$$</code> on a line of its own for a display
 equation, then publish. A few seconds later Mathwise turns them into formulas and Confluence offers to
 reload the page. Prices such as &quot;$20 and $30&quot; stay plain text, <code>\$</code> is always a literal dollar sign,
 and text formatted as code is never converted.</p>
-<h2>Numbered equations and references</h2>
+<h2 id="numbered-equations-and-references">Numbered equations and references</h2>
 <p>Environments such as <code>equation</code> and <code>align</code>, and <code>\tag</code>, are numbered (1), (2), (3) in page order
 across all of a page&#39;s formulas. Put <code>\label{name}</code> in an equation and write <code>\eqref{name}</code> or
 <code>\ref{name}</code> in any formula on the same page; an unknown label shows (??). Numbers update a few seconds
 after each publish.</p>
-<h2>Shared macros for a space</h2>
+<h2 id="shared-macros-for-a-space">Shared macros for a space</h2>
 <p>A space admin can define LaTeX commands once for every formula in a space: Space settings →
 Integrations → Mathwise LaTeX. For example <code>\newcommand{\R}{\mathbb{R}}</code> or
 <code>\DeclareMathOperator{\tr}{tr}</code>. Inline formulas use a change at once; display equations and exports
 can take up to a day, because Confluence caches them.</p>
-<h2>Switching from another math app</h2>
+<h2 id="switching-from-another-math-app">Switching from another math app</h2>
 <p>A Confluence administrator opens Mathwise in Confluence administration, chooses spaces they
 administer, clicks
 <strong>Count formulas</strong> to see what each space holds, then <strong>Convert formulas</strong>. Formulas from LaTeX Math
@@ -50,7 +62,7 @@ administer, clicks
 (Kolekti), AURA (Seibert), LaTeX Math (Fulstech), Beautiful Math (Elevatic), LaTeX EASY (Polaris
 Office) and Data Center LaTeX macros are converted in place. Each changed page gets one new version, so earlier versions stay in the page
 history. Anything Mathwise cannot convert stays exactly as it was and is listed with the reason.</p>
-<h2>Export, themes and supported LaTeX</h2>
+<h2 id="export-themes-and-supported-latex">Export, themes and supported LaTeX</h2>
 <p>In page view an inline formula sits on the text line of the paragraph or table cell around it. In
 PDF and Word export Confluence places inline images itself, so a formula that reaches below the line,
 such as one with a fraction, can sit a little high there.</p>
@@ -63,15 +75,15 @@ inline formulas export as their LaTeX source; display formulas are always images
 Word export gives up on a page with more than about 240 inline formulas; export such a page to PDF,
 or split it. Mathwise renders with MathJax 4 and the AMS packages, mathtools, physics, mhchem, braket,
 cancel, color, enclose, amscd, boldsymbol, newcommand and textmacros.</p>
-<h2>Licensing</h2>
+<h2 id="licensing">Licensing</h2>
 <p>If a site&#39;s Mathwise license lapses, every formula stays visible and in exports, but new formulas
 cannot be saved, dollar signs are not converted and conversions cannot start until an admin renews it
 in Manage apps.</p>
-<h2>Privacy and support</h2>
+<h2 id="privacy-and-support">Privacy and support</h2>
 <p>Mathwise runs entirely on Atlassian&#39;s platform and sends no data outside it. Questions and problems:
 <a href="mailto:mathwise@officehoursmath.com">mathwise@officehoursmath.com</a>.</p>
-</article>
+</article></div>
 </main>
-<footer>Mathwise, LaTeX math for Confluence Cloud, made by <a href="../">Foolscap</a>.</footer>
+<footer><div class="bar"><svg class="mark" viewBox="0 2 64 58" aria-hidden="true"><g fill="currentColor"><path d="M13 50Q32 44 51 50L51 58Q32 52 13 58Z"/><path d="M14 48C11 28 7 15 3 29C9 19 21 23 29 47Z"/><circle cx="3.6" cy="33.5" r="3.6"/><path d="M50 48C53 28 57 15 61 29C55 19 43 23 35 47Z"/><circle cx="60.4" cy="33.5" r="3.6"/><path d="M24 47C25 28 29 12 40 9C36 15 37 30 40 47Z"/><circle cx="43.5" cy="10" r="3.8"/></g></svg><p><span>Math<i>wise</i></span>, LaTeX math for Confluence Cloud, made by <a href="../">Foolscap</a>.</p></div></footer>
 </body>
 </html>
