@@ -26,7 +26,8 @@ h2 { font-size: 1.4em; margin: 0.4em 0; }
 .hero .cta { font-weight: 600; color: var(--text); border-left: 4px solid var(--accent); padding-left: 12px; }
 .feature { display: grid; gap: 16px; margin: 48px 0; }
 .feature img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--panel); }
-#support, article { max-width: 46em; }
+#support, #contact { margin: 48px 0; padding: 16px 20px; background: var(--panel); border-radius: 8px; }
+article { max-width: 46em; }
 article h2 { font-size: 1.15em; margin: 1.4em 0 0; }
 footer { color: var(--muted); font-size: 0.9em; padding-top: 32px; padding-bottom: 32px; }
 .apps { display: grid; gap: 16px; margin: 32px 0; }
