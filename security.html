@@ -12,7 +12,7 @@
 </head>
 <body>
 <header class="masthead"><div class="bar"><a class="brand" href="./"><svg class="mark" viewBox="0 2 64 58" aria-hidden="true"><g fill="currentColor"><path d="M13 50Q32 44 51 50L51 58Q32 52 13 58Z"/><path d="M14 48C11 28 7 15 3 29C9 19 21 23 29 47Z"/><circle cx="3.6" cy="33.5" r="3.6"/><path d="M50 48C53 28 57 15 61 29C55 19 43 23 35 47Z"/><circle cx="60.4" cy="33.5" r="3.6"/><path d="M24 47C25 28 29 12 40 9C36 15 37 30 40 47Z"/><circle cx="43.5" cy="10" r="3.8"/></g></svg>Foolscap</a>
-<nav><a href="mathwise/">Mathwise</a><a href="security.html">Security</a><a href="./#contact">Contact</a></nav></div></header>
+<nav><a href="mathwise/">Mathwise</a><a href="diagramwise/">Diagramwise</a><a href="security.html">Security</a><a href="./#contact">Contact</a></nav></div></header>
 <main>
 <div class="document"><article><h1>Foolscap security policy</h1>
 <p>Last updated: 2 December 2026</p>
@@ -33,9 +33,12 @@ the app&#39;s Forge storage on Atlassian&#39;s platform:</p>
 <li>Mathwise stores each formula&#39;s LaTeX source, its rendered image and its equation number inside the
 page that contains it. Its Forge storage holds the LaTeX definitions a space administrator saves for
 a space and the progress of formula conversions an administrator starts.</li>
+<li>Diagramwise stores each diagram&#39;s Mermaid source, its drawing, its colours and its labels as text
+for screen readers inside the page that contains it. It keeps nothing in Forge storage.</li>
 </ul>
 <p>The apps collect no names, email addresses, passwords or API tokens, and they ask for none. Each
-app&#39;s privacy policy lists what it handles: <a href="mathwise/privacy.html">Mathwise</a>.</p>
+app&#39;s privacy policy lists what it handles: <a href="mathwise/privacy.html">Mathwise</a> and
+<a href="diagramwise/privacy.html">Diagramwise</a>.</p>
 <p><strong>Encryption.</strong> Atlassian encrypts the data the apps store in Forge storage at rest, keeps each site&#39;s
 data separate from every other site&#39;s, and encrypts all traffic with TLS. Page content stays in
 Confluence under Atlassian&#39;s own controls. Atlassian describes this split in its
@@ -43,7 +46,8 @@ Confluence under Atlassian&#39;s own controls. Atlassian describes this split in
 The apps hold no keys, passwords or other secrets of their own.</p>
 <p><strong>Data residency and deletion.</strong> Data stays in your Atlassian site and its Forge storage, under
 Atlassian&#39;s data residency. When you uninstall an app, Atlassian deletes its stored data 28 days later.
-Content an app wrote into your pages, such as Mathwise&#39;s formulas, stays in those pages.</p>
+Content an app wrote into your pages, such as Mathwise&#39;s formulas and Diagramwise&#39;s diagrams, stays in
+those pages.</p>
 <p><strong>Who can see your data.</strong> We cannot open your pages or the apps&#39; storage. We can read the operational
 logs Forge keeps for each app. The apps write page and formula identifiers and error messages there,
 and an error message can quote the part of a formula that failed to render. They write no names,

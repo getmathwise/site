@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+<clipPath id="tile"><rect width="512" height="512" rx="112"/></clipPath>
+<g clip-path="url(#tile)"><rect width="512" height="512" fill="#14213D"/>
+<g fill="#24345E"><rect x="0" y="97.7" width="512" height="6"/><rect x="0" y="161.7" width="512" height="6"/><rect x="0" y="225.7" width="512" height="6"/><rect x="0" y="289.7" width="512" height="6"/><rect x="0" y="353.7" width="512" height="6"/><rect x="0" y="417.7" width="512" height="6"/><rect x="0" y="481.7" width="512" height="6"/></g>
+<g fill="#D4574A"><rect x="70" y="0" width="7" height="512"/><rect x="84" y="0" width="7" height="512"/></g></g>
+<g fill="none" stroke="#FCA311" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+<rect x="186" y="128" width="164" height="72" rx="22"/>
+<rect x="146" y="318" width="116" height="72" rx="22"/>
+<path d="M370 308 L416 354 L370 400 L324 354 Z"/>
+<path d="M268 200 V250 H204 V300"/>
+<path d="M268 250 H370 V290"/>
+</g>
+<g fill="#FCA311"><path d="M190 298 L204 318 L218 298 Z"/><path d="M356 288 L370 308 L384 288 Z"/></g>
+</svg>

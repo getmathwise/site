@@ -87,6 +87,7 @@ img { max-width: 100%; }
 .app h3 a { text-decoration: none; }
 .app .about p { margin: 0 0 0.5em; }
 .app .links { display: flex; flex-wrap: wrap; gap: 2px 20px; font-size: 1.02rem; }
+.app .specimen img { border-radius: 0; box-shadow: none; max-width: 100%; height: auto; display: block; }
 .app .specimen {
   grid-column: 1 / -1; margin-top: 14px; padding: 18px 12px 8px; overflow-x: auto;
   border-top: 1px solid var(--line); color: var(--ink); font-size: 1.15rem;
