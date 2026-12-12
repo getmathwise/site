@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Moving LaTeX macros from Confluence Data Center to Cloud</title>
+<meta name="description" content="How a Confluence administrator converts the LaTeX macros of Appfire LaTeX Math, The Plugin People's LaTeX and MathJax and the free MathJax plugin after moving from Data Center to Cloud.">
+<link rel="canonical" href="https://foolscap.officehoursmath.com/mathwise/data-center.html">
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="../fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="masthead"><div class="bar"><a class="brand" href="../" aria-label="Foolscap"><svg class="mark" viewBox="0 2 64 58" aria-hidden="true"><g fill="currentColor"><path d="M13 50Q32 44 51 50L51 58Q32 52 13 58Z"/><path d="M14 48C11 28 7 15 3 29C9 19 21 23 29 47Z"/><circle cx="3.6" cy="33.5" r="3.6"/><path d="M50 48C53 28 57 15 61 29C55 19 43 23 35 47Z"/><circle cx="60.4" cy="33.5" r="3.6"/><path d="M24 47C25 28 29 12 40 9C36 15 37 30 40 47Z"/><circle cx="43.5" cy="10" r="3.8"/></g></svg></a><span class="slash" aria-hidden="true">/</span><a class="brand app-brand" href="./"><img src="logo.svg" alt="" width="28" height="28"><span>Math<i>wise</i></span></a>
+<nav><a href="guide.html">User guide</a><a href="data-center.html">From Data Center</a><a href="privacy.html">Privacy</a><a href="../security.html">Security</a><a href="./#support">Support</a></nav></div></header>
+<main>
+<div class="document with-contents"><nav class="contents" aria-label="Contents"><p>Contents</p><ol>
+<li><a href="#converting-the-formulas">Converting the formulas</a></li>
+<li><a href="#latex-math-appfire">LaTeX Math (Appfire)</a></li>
+<li><a href="#latex-and-mathjax-the-plugin-people">LaTeX and MathJax (The Plugin People)</a></li>
+<li><a href="#mathjax-plugin-free-by-david-barton">MathJax plugin (free, by David Barton)</a></li>
+<li><a href="#the-latex-macro">The latex macro</a></li>
+</ol></nav>
+<article><h1>Moving LaTeX macros from Confluence Data Center to Cloud</h1>
+<p>Atlassian&#39;s Confluence Cloud Migration Assistant copies each page&#39;s macros as they are. The math
+apps of Data Center have no Cloud version, or a Cloud version that is a different app, so after the
+move a page shows an error such as &quot;Unknown macro&quot; or &quot;Error loading the extension!&quot; where a
+formula was. Mathwise
+converts the macros of the apps below into Mathwise formulas on the Cloud site. The LaTeX in each
+macro is kept as it was written.</p>
+<h2 id="converting-the-formulas">Converting the formulas</h2>
+<ol>
+<li>Move the site with the Confluence Cloud Migration Assistant. Mathwise needs nothing installed on
+the Data Center site.</li>
+<li>Install Mathwise on the Cloud site.</li>
+<li>As a Confluence administrator, open Confluence administration (the gear icon at the top right) and
+choose <strong>Mathwise</strong>. The page &quot;Convert formulas from other math apps&quot; opens.</li>
+<li>Tick the spaces to convert, which you must administer, and click <strong>Count formulas</strong>. Each space
+shows, for each app, how many formulas Mathwise will convert and how many it will leave unchanged.</li>
+<li>Click <strong>Convert formulas…</strong>, then <strong>Convert</strong>. Each page or blog post with a formula to convert
+gets one new version, a minor edit with the message &quot;Mathwise converted N formulas&quot;. The version
+before it stays in the page history.</li>
+<li>When the run is done, <strong>Left unchanged</strong> lists every formula Mathwise did not convert, with its
+page and the reason. Each one is exactly as it was on its page.</li>
+</ol>
+<p>A formula whose LaTeX MathJax 4 cannot render is left unchanged and listed with MathJax&#39;s error, for
+example <code>\text{p_half}</code>, which needs <code>\text{p\_half}</code>. Fix it on the page, then convert again: a
+second run converts what is left and nothing twice.</p>
+<h2 id="latex-math-appfire">LaTeX Math (Appfire)</h2>
+<p>Data Center macros: <code>mathinline</code>, <code>mathblock</code> and <code>mathblock-ref</code>, and also <code>latex</code>, <code>unit</code> and
+<code>mathblock-table</code>. Appfire&#39;s Cloud app draws <code>mathinline</code>, <code>mathblock</code> and <code>mathblock-ref</code> if it is
+installed on the Cloud site.</p>
+<ul>
+<li><code>mathinline</code> becomes an inline formula.</li>
+<li><code>mathblock</code> becomes a display formula, aligned left, centre or right as it was.</li>
+<li>A <code>mathblock</code> with an anchor becomes a numbered equation labelled with the anchor, and a
+<code>mathblock-ref</code> to it on the same page becomes <code>\eqref</code>, showing the same number. Mathwise converts
+a page&#39;s anchored formulas and references together, and only if each keeps the number Appfire
+showed.</li>
+<li>A <code>mathblock-ref</code> to an equation on another page stays unchanged, since Mathwise numbers equations
+within a page.</li>
+<li><code>unit</code> and <code>mathblock-table</code> hold no formula and stay unchanged. For <code>latex</code>, see below.</li>
+</ul>
+<h2 id="latex-and-mathjax-the-plugin-people">LaTeX and MathJax (The Plugin People)</h2>
+<p>Data Center macros: <code>mathjax-inline-macro</code>, <code>mathjax-block-macro</code> and <code>latex</code>. Narva&#39;s Cloud app
+LaTeX Math+ draws <code>mathjax-inline-macro</code> and <code>mathjax-block-macro</code> if it is installed on the Cloud
+site.</p>
+<ul>
+<li><code>mathjax-inline-macro</code> becomes an inline formula.</li>
+<li><code>mathjax-block-macro</code> becomes a display formula.</li>
+<li>A macro whose LaTeX contains <code>$</code>, <code>\(</code> or <code>\[</code> holds text with formulas in it, not one formula, and
+stays unchanged.</li>
+<li>For <code>latex</code>, see below.</li>
+</ul>
+<h2 id="mathjax-plugin-free-by-david-barton">MathJax plugin (free, by David Barton)</h2>
+<p>Data Center macros: <code>mathinline</code> and <code>mathdisplay</code>. The plugin has no Cloud version. On a Cloud site
+with Appfire&#39;s LaTeX Math installed, this plugin&#39;s <code>mathinline</code> shows nothing, because Appfire&#39;s app
+claims every macro named <code>mathinline</code> and finds no formula in this one.</p>
+<ul>
+<li><code>mathinline</code> becomes an inline formula. Mathwise tells it apart from Appfire&#39;s <code>mathinline</code> by
+where the macro keeps its LaTeX.</li>
+<li><code>mathdisplay</code> becomes a centred display formula.</li>
+<li>The plugin numbered no equations. A formula in an environment that Mathwise numbers, such as
+<code>equation</code> or <code>align</code>, stays unchanged; change it to <code>equation*</code> or <code>align*</code> on the page and
+convert again.</li>
+<li>An empty macro stays unchanged.</li>
+</ul>
+<p>The plugin also typeset <code>\(...\)</code>, <code>\[...\]</code> and <code>$$...$$</code> written straight into a page&#39;s text.
+Mathwise does not convert <code>\(...\)</code> or <code>\[...\]</code> in page text. Dollar signs in page text become
+formulas the next time someone edits and publishes the page, by the rules for typing dollar signs in
+the <a href="guide.html#typing-dollar-signs">user guide</a>: <code>$$...$$</code> on a line of its own becomes a display
+formula and <code>$...$</code> an inline one, and prices such as &quot;$20 and $30&quot; stay text.</p>
+<h2 id="the-latex-macro">The latex macro</h2>
+<p>Appfire&#39;s LaTeX Math and The Plugin People&#39;s LaTeX and MathJax both have a macro named <code>latex</code>, and
+both store it the same way. Both compile its text with a LaTeX installation on the Data Center
+server and show the result as an image at the left of the page. Settings of the Data Center site,
+which do not move to Cloud, can make either app draw some macros another way. So Mathwise converts
+only a <code>latex</code> macro whose text LaTeX reads as exactly one formula, which shows the same under
+either app:</p>
+<ul>
+<li><code>$...$</code> or <code>\(...\)</code> becomes an inline formula.</li>
+<li><code>$$...$$</code>, <code>\[...\]</code>, or one environment that LaTeX does not number, such as <code>align*</code> or
+<code>equation*</code>, becomes a display formula at the left.</li>
+<li>A size command around the formula, such as <code>\large ...</code>, <code>{\large ...}</code> or
+<code>\begin{large}...\end{large}</code>, is kept, so the formula stays as much larger or smaller than the
+text as it was. MathJax names its sizes one step lower than LaTeX does, so the converted formula
+starts with <code>\Large</code> where the macro had <code>\large</code>, with <code>\LARGE</code> where it had <code>\Large</code>, and so on.</li>
+<li>Comments, from <code>%</code> to the end of a line, are ignored.</li>
+</ul>
+<p>These stay unchanged and are listed with the reason:</p>
+<ul>
+<li>Text with a formula in it, or several formulas in one macro.</li>
+<li>A numbered environment such as <code>equation</code> or <code>align</code>. LaTeX numbered it (1) in every macro, and
+Mathwise numbers the equations of a page in order. Change it to <code>equation*</code> or <code>align*</code> on the
+page and convert again.</li>
+<li>An environment inside a size command, which MathJax cannot draw. Write it as
+<code>\large \[ \begin{aligned} ... \end{aligned} \]</code> on the page and convert again.</li>
+<li>An empty macro.</li>
+</ul>
+<p>To replace one that stays by hand, edit the page and put a Mathwise formula in its place: type <code>/math</code>, choose
+<strong>Math (display)</strong> or <strong>Math (inline)</strong>, paste the formula without its <code>$</code>, <code>$$</code> or <code>\[ \]</code>, and
+delete the old macro. You can also type the formula as <code>$$...$$</code> on a line of its own, which
+Mathwise turns into a display formula when you publish.</p>
+</article></div>
+</main>
+<footer><div class="bar"><svg class="mark" viewBox="0 2 64 58" aria-hidden="true"><g fill="currentColor"><path d="M13 50Q32 44 51 50L51 58Q32 52 13 58Z"/><path d="M14 48C11 28 7 15 3 29C9 19 21 23 29 47Z"/><circle cx="3.6" cy="33.5" r="3.6"/><path d="M50 48C53 28 57 15 61 29C55 19 43 23 35 47Z"/><circle cx="60.4" cy="33.5" r="3.6"/><path d="M24 47C25 28 29 12 40 9C36 15 37 30 40 47Z"/><circle cx="43.5" cy="10" r="3.8"/></g></svg><p><span>Math<i>wise</i></span>, LaTeX math for Confluence Cloud, made by <a href="../">Foolscap</a>.</p></div></footer>
+</body>
+</html>
