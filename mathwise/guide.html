@@ -37,14 +37,20 @@ Point at a palette button to see what it is and its LaTeX.</li>
 <li>To write without LaTeX, choose <strong>Visual</strong> above the box and type as in Word&#39;s equation editor: <code>a/b</code>
 becomes a fraction, <code>sqrt</code> a root, <code>^</code> a superscript, <code>deg</code> a degree sign. A sign or a space ends a
 fraction, power or root you typed, and parentheses group one, so <code>(a+b)/c</code>, <code>x^(n+1)+1</code>,
-<code>sum_(i=1)^n</code> and <code>dx/dt</code> come out as in Word. Tab or the arrow keys move between the parts. A
-backslash starts any LaTeX command, such as <code>\pi</code>, with the same suggestions as in LaTeX; a space,
-or any sign after the name, ends it. Select part of
-the formula and pick a palette structure to put it inside, such as a fraction or an absolute value.
-Mathwise still saves LaTeX, and <strong>LaTeX</strong> shows it. The dialog remembers your choice. The space&#39;s
-own commands work in Visual too: type <code>\R</code> and Mathwise saves <code>\R</code>. A formula that Visual would
-change, such as one using chemistry (<code>\ce</code>), opens in LaTeX with a sentence saying why.</li>
-<li>Press Enter to save, Shift+Enter for a new line, and Escape to cancel. A formula with an error shows
+<code>sum_(i=1)^n</code>, <code>\sqrt(a^2+b^2)</code> and <code>dx/dt</code> come out as in Word, and words such as <code>pi</code>,
+<code>inf</code>, <code>hbar</code> and <code>partial</code> become symbols. Tab or the arrow keys move between the parts, and
+Shift+Enter starts a new line or a new row of an aligned template. A backslash starts any LaTeX
+command, such as <code>\pi</code> or <code>\vec</code>, with the same suggestions as in LaTeX; a space, or any sign after
+the name, ends it. Select part of the formula and pick a palette structure to put it inside, such as
+a fraction or an absolute value. Mathwise still saves LaTeX, and <strong>LaTeX</strong> shows it. The dialog
+remembers your choice. The space&#39;s own commands work in Visual too: type <code>\R</code> and Mathwise saves
+<code>\R</code>. Visual cannot type inside a command that takes an argument and is drawn whole, such as the
+space&#39;s <code>\vect</code> or <code>\ket</code>: select what goes in it first and pick it from the palette, or it opens
+in LaTeX with the cursor inside it. A formula that Visual would change, such as one using chemistry
+(<code>\ce</code>), opens in LaTeX with a sentence saying why; the palette&#39;s chemical formula and physical unit
+do the same.</li>
+<li>Press Enter to save, Shift+Enter for a new line, and Escape to cancel; once you have changed the
+formula, Escape asks you to press it again, so a stray key loses no work. A formula with an error shows
 the error and cannot be saved, so readers never see a broken formula.</li>
 <li>To change a formula, select it and click the edit button.</li>
 <li>A display equation is centred; choose <strong>Left</strong> or <strong>Right</strong> above the preview to put it against
@@ -92,7 +98,8 @@ formula; Confluence records this without asking them. Until such a person export
 inline formulas export as their LaTeX source; display formulas are always images. Confluence&#39;s
 Word export gives up on a page with more than about 240 inline formulas; export such a page to PDF,
 or split it. Mathwise renders with MathJax 4 and the AMS packages, mathtools, physics, mhchem, braket,
-cancel, color, enclose, amscd, boldsymbol, newcommand and textmacros.</p>
+cancel, color, enclose, amscd, gensymb (<code>\degree</code>, <code>\celsius</code>, <code>\ohm</code>), boldsymbol, newcommand and
+textmacros.</p>
 <h2 id="licensing">Licensing</h2>
 <p>If a site&#39;s Mathwise license lapses, every formula stays visible and in exports, but new formulas
 cannot be saved, dollar signs are not converted and conversions cannot start until an admin renews it
