@@ -64,8 +64,8 @@ pull request, and changes to stored data, permissions or security get an indepen
 they merge. Automated checks render hostile input under a strict content security policy and fail on
 any outside request or unexpected markup. Everything an app draws on your page passes an allowlist of
 elements and attributes, so no script or outside reference can reach it. Dependencies are pinned to
-exact versions and checked with <code>npm audit</code> before each release. A release to customers needs the
-developer&#39;s explicit approval. Every account that can change the apps uses two-factor
+exact versions and checked with <code>npm audit</code> before each release. A release to customers deploys only
+code that was reviewed and merged. Every account that can change the apps uses two-factor
 authentication, and the development computer has full-disk encryption and automatic security updates.</p>
 <p><strong>Reporting a vulnerability.</strong> Email <a href="mailto:mathwise@officehoursmath.com">mathwise@officehoursmath.com</a>. Atlassian Marketplace Security can also open a
 ticket with us on ecosystem.atlassian.net. We reply within one working day, rate the issue with CVSS
