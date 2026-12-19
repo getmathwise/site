@@ -38,9 +38,9 @@ Point at a palette button to see what it is and its LaTeX.</li>
 becomes a fraction, <code>sqrt</code> a root, <code>^</code> a superscript, <code>deg</code> a degree sign, and Tab or the arrow
 keys move between the parts. A backslash starts any LaTeX command, such as <code>\pi</code>. Select part of
 the formula and pick a palette structure to put it inside, such as a fraction or an absolute value.
-Mathwise still saves LaTeX, and <strong>LaTeX</strong> shows it. The dialog remembers your choice. A formula
-that Visual would change, such as one using chemistry (<code>\ce</code>) or a space&#39;s own commands, opens in
-LaTeX with a sentence saying why.</li>
+Mathwise still saves LaTeX, and <strong>LaTeX</strong> shows it. The dialog remembers your choice. The space&#39;s
+own commands work in Visual too: type <code>\R</code> and Mathwise saves <code>\R</code>. A formula that Visual would
+change, such as one using chemistry (<code>\ce</code>), opens in LaTeX with a sentence saying why.</li>
 <li>Press Enter to save, Shift+Enter for a new line, and Escape to cancel. A formula with an error shows
 the error and cannot be saved, so readers never see a broken formula.</li>
 <li>To change a formula, select it and click the edit button.</li>
@@ -65,7 +65,8 @@ after each publish.</p>
 <p>A space admin can define LaTeX commands once for every formula in a space: Space settings →
 Integrations → Mathwise LaTeX. For example <code>\newcommand{\R}{\mathbb{R}}</code> or
 <code>\DeclareMathOperator{\tr}{tr}</code>. Inline formulas use a change at once; display equations and exports
-can take up to a day, because Confluence caches them.</p>
+can take up to a day, because Confluence caches them. The palette&#39;s <strong>This space</strong> tab offers each of
+them, with its definition.</p>
 <h2 id="switching-from-another-math-app">Switching from another math app</h2>
 <p>A Confluence administrator opens Mathwise in Confluence administration, chooses spaces they
 administer, clicks
